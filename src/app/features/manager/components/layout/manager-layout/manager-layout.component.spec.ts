@@ -58,8 +58,6 @@ describe('ManagerLayoutComponent presentation contract', () => {
       '/manager',
       '/manager/orders',
       '/manager/work-items',
-      '/manager/inventory',
-      '/manager/customers',
       '/manager/analytics/period-performance',
     ]);
   });
