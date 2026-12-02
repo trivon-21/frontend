@@ -1,39 +1,10 @@
-# Airlux Styling System
+# Airlux styling system
 
-A deliberately small, CSS-variable–based theme. Four files, one job.
+Airlux uses CSS variables for shared colors, spacing, and shadows. The Angular app loads the theme at startup through `ThemeProvider.loadTheme()`.
 
-## How it works (the whole thing)
+- `theme.tokens.ts` defines the shared values. Each token becomes a CSS custom property on `:root`, for example `primary-main` becomes `--primary-main`.
+- `theme.css.ts` defines shared base styles and classes using those properties.
+- `theme.provider.ts` injects the tokens and base stylesheet. Use `updateVariable()` or `updateVariables()` for runtime overrides.
+- `index.ts` exports `ThemeProvider` and `TOKENS`.
 
-```
-theme.tokens.ts   →   theme.provider.ts   →   <style> in <head>
-(the values)          (builds :root vars +      (components use
-theme.css.ts          injects once at boot)      var(--token))
-(static base css)
-```
-
-1. **`theme.tokens.ts`** — a flat `{ 'name': 'value' }` map. This is the **single
-   source of truth**. Each entry becomes a CSS variable (`'primary-main': '#00843D'`
-   → `--primary-main: #00843D`).
-2. **`theme.css.ts`** — the static base stylesheet (element resets + `.btn-*`,
-   `.status-pill-*`, `.flex`, `.gap-*`, `.shadow-*`, table styles…). It only
-   references `var(--…)`, so you rarely touch it.
-3. **`theme.provider.ts`** — turns the tokens into a `:root { … }` block, prepends
-   the base CSS, and injects it into a single `<style>` tag. `app.ts` calls
-   `loadTheme()` once at startup.
-4. **`index.ts`** — public exports (`ThemeProvider`, `TOKENS`).
-
-## Customizing
-
-- **Change a colour/spacing/shadow everywhere:** edit its value in
-  `theme.tokens.ts`. Done — it cascades to every `var(--…)`.
-- **Use a token in a component:** `background: var(--primary-main);` in the
-  component's CSS. No imports needed.
-- **Change it at runtime** (optional): inject `ThemeProvider` and call
-  `updateVariable('primary-main', '#123456')` or `updateVariables({ … })`.
-
-## Notes
-
-This replaced an earlier 20-file generator/validator/theme-registry system. The
-CSS output is identical — the machinery was just removed. If you ever need a
-second theme or a real design-token pipeline, this is small enough to extend
-without fighting it.
+Use existing variables such as `var(--primary-main)` in component styles. Edit `theme.tokens.ts` for shared values. [Global styles](../../../styles.css) load Tailwind CSS 4 and the Spartan Vega stylesheet.
