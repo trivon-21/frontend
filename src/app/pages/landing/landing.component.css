@@ -655,24 +655,20 @@
   flex-shrink: 0;
 }
 
-/* Testimonials Carousel Touch Swipe (Mobile) */
+/* Testimonials Stack Cleanly on Mobile */
 @media (max-width: 768px) {
   .review-cards {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 16px;
-    padding: 12px 24px;
-    margin: 0 -24px;
-    scrollbar-width: none;
-  }
-  .review-cards::-webkit-scrollbar {
-    display: none;
+    padding: 0;
+    margin: 0;
   }
   .review-card {
-    min-width: 82vw;
-    flex-shrink: 0;
-    scroll-snap-align: center;
+    min-width: 0;
+    width: 100%;
+    min-height: auto;
+    padding: 24px;
   }
 }
 
