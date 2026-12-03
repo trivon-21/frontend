@@ -250,3 +250,53 @@
   max-width: 1400px;
   margin-inline: auto;
 }
+
+@media (max-width: 760px) {
+  .manager-portal-shell {
+    flex-direction: column;
+  }
+  .manager-portal-shell .sidebar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    padding: 10px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--manager-border);
+  }
+  .manager-portal-shell .sidebar-brand {
+    flex-shrink: 0;
+    padding: 0 16px;
+    font-size: 20px;
+  }
+  .manager-portal-shell .sidebar-nav {
+    min-width: 0;
+    flex-direction: row;
+    gap: 4px;
+    padding: 0 12px 0 0;
+    overflow-x: auto;
+  }
+  .manager-portal-shell .nav-item {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .manager-portal-shell .analytics-subnav {
+    display: none;
+  }
+  .manager-portal-shell .dashboard-main {
+    min-width: 0;
+  }
+  .manager-portal-shell .dashboard-header {
+    min-height: 58px;
+    padding: 8px 16px;
+  }
+  .manager-portal-shell .dashboard-content {
+    padding: 20px 16px;
+  }
+  .manager-portal-shell .user-dropdown {
+    min-width: 240px;
+    max-width: calc(100vw - 24px);
+  }
+}

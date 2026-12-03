@@ -90,6 +90,8 @@ line-height: 1.6;
 html, body {
 height: 100%;
 scroll-behavior: smooth;
+overflow-x: hidden;
+max-width: 100%;
 }
 
 body, body * {
